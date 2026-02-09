@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dacha FC vs Bama FC</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:white;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}
+    .card{background:#111827;padding:30px 40px;border-radius:18px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:520px}
+    h1{margin:0 0 10px;font-size:28px}
+    .teams{display:flex;align-items:center;justify-content:space-between;margin:20px 0}
+    .team{display:flex;flex-direction:column;align-items:center;font-size:18px;font-weight:bold}
+    .team img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #374151;background:white}
+    .vs{font-size:26px;font-weight:bold;color:#facc15;padding:0 15px}
+    .info{font-size:18px;margin:8px 0}
+    .countdown{margin-top:18px;padding:15px;background:#020617;border-radius:12px;font-size:22px;font-weight:bold;color:#22c55e}
+    .footer{margin-top:18px;color:#9ca3af;font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>RATIBA YA MECHI</h1>
+
+    <div class="teams">
+      <div class="team">
+        <img src="https://via.placeholder.com/80?text=Dacha" alt="Dacha FC Logo">
+        DACHA FC
+      </div>
+
+      <div class="vs">VS</div>
+
+      <div class="team">
+        <img src="https://via.placeholder.com/80?text=Bama" alt="Bama FC Logo">
+        BAMA FC
+      </div>
+    </div>
+
+    <div class="info">📅 Jumanne, 10 Februari 2026</div>
+    <div class="info">🕙 Saa Kumi (10:00 PM local)</div>
+    <div class="info">📍 Uwanja: Weka jina la uwanja</div>
+
+    <div class="countdown" id="countdown">Inahesabu muda...</div>
+
+    <div class="footer">Karibu kushuhudia pambano kali la soka ⚽🔥</div>
+  </div>
+
+<script>
+function getMatchTime(){
+  const now = new Date();
+  const match = new Date();
+  match.setDate(now.getDate()+1); // kesho
+  match.setHours(22,0,0,0); // saa kumi usiku (10 PM)
+  return match;
+}
+
+function updateCountdown(){
+  const now = new Date().getTime();
+  const match = getMatchTime().getTime();
+  const diff = match - now;
+
+  if(diff <= 0){
+    document.getElementById("countdown").innerHTML = "MECHI IMEANZA! ⚽";
+    return;
+  }
+
+  const hours = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const minutes = Math.floor((diff%(1000*60*60))/(1000*60));
+  const seconds = Math.floor((diff%(1000*60))/1000);
+
+  document.getElementById("countdown").innerHTML =
+    `⏳ Zimebaki: ${hours}h ${minutes}m ${seconds}s`;
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+</script>
+
+</body>
+</html>
